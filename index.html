@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة أبو عنتر | مراجعة تانية ثانوي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-accent: radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.16), transparent 45%),
+                   radial-gradient(circle at 88% 12%, rgba(79, 70, 229, 0.14), transparent 45%),
+                   linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --shadow: 0 14px 34px -12px rgba(15, 23, 42, 0.12);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --bg-accent: radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.14), transparent 45%),
+                   radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.18), transparent 45%),
+                   linear-gradient(180deg, #0b1120 0%, #111827 100%);
+      --surface: rgba(15, 23, 42, 0.88);
+      --surface-solid: #1e293b;
+      --surface-muted: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --rose: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: var(--bg-accent);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+    }
+
+    .topbar-banner {
+      background: linear-gradient(120deg, #312e81 0%, #4f46e5 52%, #b45309 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .topbar-banner h1 {
+      margin: 0;
+      font-size: clamp(1.08rem, 2.3vw, 1.55rem);
+      font-weight: 900;
+      letter-spacing: -0.2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-muted);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(217, 119, 6, 0.3);
+    }
+
+    /* Login Gate */
+    .login-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .login-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .brand-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), #f59e0b);
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 22px -6px rgba(79, 70, 229, 0.5);
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    .mini-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+    }
+
+    .mini-box p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+    }
+
+    .error-msg {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid rgba(225, 29, 72, 0.28);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* Dashboard */
+    .hidden {
+      display: none !important;
+    }
+
+    .dash-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .section-card {
+      margin-bottom: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .coming-soon-banner {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px dashed rgba(217, 119, 6, 0.45);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-top: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 7px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .item-tile {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    .item-tile strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .item-tile small {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: right;
+    }
+
+    th {
+      background: var(--surface-muted);
+      font-weight: 800;
+    }
+
+    .flashcard-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .flashcard-face {
+      min-height: 110px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .quiz-option.correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .quiz-option.wrong {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    ul.clean-list {
+      margin: 8px 0 0;
+      padding-right: 18px;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #fff !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <div class="container">
+    <div class="topbar-banner">
+      <h1>متخفش لو انت مراكم ابو عنتر هيلملك الدنيا قبل الامتحانات</h1>
+      <span class="pill">منصة أبو عنتر • الصف الثاني الثانوي</span>
+    </div>
+
+    <!-- LOGIN GATE -->
+    <section id="loginView" class="login-wrap">
+      <div class="card">
+        <div class="brand-mark">
+          <div class="brand-logo">ع</div>
+          <div>
+            <h2 style="margin:0; font-size:1.45rem; font-weight:900;">منصة أبو عنتر</h2>
+            <p style="margin:2px 0 0; color:var(--text-muted); font-size:0.92rem;">
+              رفيقك السريع للمراجعة واللمة قبل الامتحان — علمي وأدبي وأزهري
+            </p>
+          </div>
+        </div>
+
+        <p style="margin:0; font-size:0.95rem;">
+          سواء بدأت بدري أو لسه بتلم اللي فاتك، رتبنا لك الخلاصة في مكان واحد: مراجعة اللغة الإنجليزية (الوحدات 1–6) وملخصات الكيمياء والرياضيات والمواد الشرعية والأدب مع إمكانية الطباعة وحفظ PDF.
+        </p>
+
+        <div class="preview-grid">
+          <div class="mini-box">
+            <h4>📘 اللغة الإنجليزية (1–6)</h4>
+            <p>كلمات، تعبيرات، مترادفات، قواعد، بطاقات، واختبار سريع.</p>
+          </div>
+          <div class="mini-box">
+            <h4>🧪 الكيمياء والرياضيات</h4>
+            <p>نقاط أساسية وقوانين مركزة للمراجعة السريعة.</p>
+          </div>
+          <div class="mini-box">
+            <h4>🕌 الشرعي والأدب</h4>
+            <p>مفاتيح مراجعة منظمة لطلاب الأزهر والثانوية.</p>
+          </div>
+          <div class="mini-box">
+            <h4>🖨️ طباعة وحفظ PDF</h4>
+            <p>اطبع الملخصات أو احفظها بضغطة زر للمذاكرة في أي وقت.</p>
+          </div>
+        </div>
+
+        <div class="coming-soon-banner">
+          الباقي هينزل لاحقاً إن شاء الله
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 6px; font-size:1.25rem; font-weight:800;">تسجيل الدخول للمنصة</h3>
+        <p style="margin:0 0 16px; color:var(--text-muted); font-size:0.88rem;">
+          أدخل رقم الهاتف وكلمة السر للوصول إلى لوحة المراجعة.
+        </p>
+
+        <div id="loginError" class="error-msg"></div>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="phoneInput">رقم الهاتف</label>
+            <input id="phoneInput" type="tel" placeholder="مثال: 01012345678" required />
+          </div>
+          <div class="field">
+            <label for="passwordInput">كلمة السر</label>
+            <input id="passwordInput" type="password" placeholder="أدخل كلمة السر" required />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+            <button type="submit" class="btn btn-primary" style="flex:1;">دخول إلى المنصة</button>
+            <button type="button" id="demoFillBtn" class="btn btn-amber">تعبئة تجريبية</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <main id="dashboardView" class="hidden">
+      <div class="dash-header card">
+        <div class="brand-mark" style="margin-bottom:0;">
+          <div class="brand-logo">ع</div>
+          <div>
+            <h2 style="margin:0; font-size:1.35rem; font-weight:900;">منصة أبو عنتر</h2>
+            <p id="studentWelcome" style="margin:2px 0 0; color:var(--text-muted); font-size:0.88rem;"></p>
+          </div>
+        </div>
+
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="themeToggleBtn" class="btn btn-secondary">🌙 ليلي</button>
+          <button type="button" id="printBtn" class="btn btn-secondary">🖨️ طباعة / PDF</button>
+          <button type="button" id="logoutBtn" class="btn btn-amber">تسجيل الخروج</button>
+        </div>
+      </div>
+
+      <div class="filter-bar no-print" role="tablist" aria-label="تصفية المواد">
+        <button class="filter-btn active" data-subject="all">الكل</button>
+        <button class="filter-btn" data-subject="english">اللغة الإنجليزية</button>
+        <button class="filter-btn" data-subject="chemistry">الكيمياء</button>
+        <button class="filter-btn" data-subject="math">الرياضيات</button>
+        <button class="filter-btn" data-subject="azhar">الشرعي والأدب</button>
+      </div>
+
+      <!-- ENGLISH HUB -->
+      <section class="card section-card" data-subject-card="english">
+        <div class="section-head">
+          <h2>📘 مركز مراجعة اللغة الإنجليزية — الوحدات (1–6)</h2>
+          <span class="pill" style="background:var(--primary);">المحتوى المتاح حالياً: 1 إلى 6</span>
+        </div>
+
+        <div class="tabs no-print">
+          <button class="tab-btn active" data-eng-tab="vocab">الكلمات (Units 1–6)</button>
+          <button class="tab-btn" data-eng-tab="expressions">التعبيرات وحروف الجر</button>
+          <button class="tab-btn" data-eng-tab="synonyms">المترادفات والمضادات</button>
+          <button class="tab-btn" data-eng-tab="grammar">القواعد الست</button>
+          <button class="tab-btn" data-eng-tab="flashcards">بطاقات تفاعلية</button>
+          <button class="tab-btn" data-eng-tab="quiz">اختبار سريع</button>
+        </div>
+
+        <div id="engTabContent"></div>
+
+        <div class="coming-soon-banner">
+          الباقي هينزل لاحقاً إن شاء الله (بقية الوحدات والتمارين الإضافية ستُضاف تباعاً).
+        </div>
+      </section>
+
+      <!-- CHEMISTRY & MATH -->
+      <div class="two-col">
+        <section class="card section-card" data-subject-card="chemistry">
+          <div class="section-head">
+            <h2>🧪 ملخص الكيمياء</h2>
+            <span class="pill" style="background:var(--emerald);">مراجعة مركزة</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>بنية الذرة والجدول الدوري:</strong> التدرج في نصف القطر، جهود التأين، والميل الإلكتروني عبر الدورات والمجموعات.</li>
+            <li><strong>الروابط والتوزيع الإلكتروني:</strong> الربط بين عدد إلكترونات التكافؤ ونوع الرابطة والشكل المتوقع.</li>
+            <li><strong>نقاط الامتحان المهمة:</strong> ركّز على الاستثناءات الشائعة في التدرج والمقارنات المباشرة بين العناصر.</li>
+          </ul>
+          <div class="coming-soon-banner">الباقي هينزل لاحقاً إن شاء الله</div>
+        </section>
+
+        <section class="card section-card" data-subject-card="math">
+          <div class="section-head">
+            <h2>📐 ملخص الرياضيات (البحتة والتطبيقية)</h2>
+            <span class="pill" style="background:#b45309;">قوانين ومفاتيح</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>الرياضيات البحتة:</strong> الدوال الحقيقية، النهايات، والأسس واللوغاريتمات مع الانتباه لشروط المجال.</li>
+            <li><strong>الرياضيات التطبيقية:</strong> أساسيات الاستاتيكا والهندسة الفراغية وتحليل المتجهات والاتزان.</li>
+            <li><strong>نصيحة الحل السريع:</strong> اكتب القانون أولاً، وحدد المعطيات بدقة، وتحقق من الوحدات قبل اختيار الإجابة.</li>
+          </ul>
+          <div class="coming-soon-banner">الباقي هينزل لاحقاً إن شاء الله</div>
+        </section>
+      </div>
+
+      <!-- AL-AZHAR SHARIA & LITERATURE -->
+      <section class="card section-card" data-subject-card="azhar">
+        <div class="section-head">
+          <h2>🕌 المواد الشرعية والأدب (الأزهر الشريف)</h2>
+          <span class="pill" style="background:#312e81;">مراجعة أزهرية</span>
+        </div>
+        <div class="two-col">
+          <div class="mini-box">
+            <h4>العلوم الشرعية (فقه، تفسير، حديث، توحيد)</h4>
+            <ul class="clean-list">
+              <li>ضبط التعريفات الاصطلاحية وأركان وشروط المسائل الفقهية.</li>
+              <li>ربط المعاني الإجمالية للآيات والأحاديث بالمعاني المستفادة والآداب.</li>
+              <li>الاهتمام بالآراء والأدلة والاعتراضات والرد عليها في المسائل المقررة.</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <h4>الأدب والنصوص والمطالعة</h4>
+            <ul class="clean-list">
+              <li>مراجعة سمات العصور الأدبية وأبرز أعلامها وخصائص فنون القول.</li>
+              <li>التمييز بين الصور البيانية والمحسنات البديعية وأثرها في المعنى.</li>
+              <li>تدريب سريع على استخراج الفكرة الرئيسة والربط بين الأبيات.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="coming-soon-banner">الباقي هينزل لاحقاً إن شاء الله</div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const vocabData = [
+      { unit: "Unit 1", word: "campaign", meaning: "حملة (توعوية / انتخابية)", example: "A health campaign started in schools." },
+      { unit: "Unit 2", word: "innovative", meaning: "مبتكر / إبداعي", example: "She found an innovative way to study." },
+      { unit: "Unit 3", word: "sustainable", meaning: "مستدام", example: "We need sustainable energy sources." },
+      { unit: "Unit 4", word: "persuade", meaning: "يقنع", example: "He persuaded his friend to join." },
+      { unit: "Unit 5", word: "efficient", meaning: "كفء / فعال", example: "This plan is time-efficient." },
+      { unit: "Unit 6", word: "determine", meaning: "يحدد / يقرر", example: "Hard work determines success." }
+    ];
+
+    const expressionsData = [
+      { expr: "make progress", meaning: "يحرز تقدماً", note: "تأتي مع make وليس do" },
+      { expr: "cope with", meaning: "يتأقلم مع / يواجه", note: "يأتي بعدها اسم أو فعل + ing" },
+      { expr: "responsible for", meaning: "مسؤول عن", note: "يتبعها اسم أو gerund" },
+      { expr: "in charge of", meaning: "مسؤول عن إدارة", note: "تُستخدم كثيراً مع المهام والفرق" }
+    ];
+
+    const synonymsData = [
+      { word: "rapid", syn: "fast / quick", ant: "slow" },
+      { word: "ancient", syn: "old / historic", ant: "modern" },
+      { word: "essential", syn: "vital / necessary", ant: "optional / minor" },
+      { word: "expand", syn: "increase / widen", ant: "shrink / contract" }
+    ];
+
+    const grammarData = [
+      { title: "1. المضارع البسيط والمستمر", rule: "البسيط للعادات والحقائق، والمستمر لأحداث تحدث الآن أو خطط مؤقتة." },
+      { title: "2. الماضي البسيط والمستمر", rule: "الماضي المستمر يصف حدثاً كان مستمراً عندما قطعه حدث آخر في الماضي البسيط." },
+      { title: "3. المضارع التام", rule: "يربط الماضي بالحاضر (have/has + p.p) مع كلمات مثل since, for, already, yet." },
+      { title: "4. المستقبل بأشكاله", rule: "will للقرار السريع والتنبؤ بلا دليل، going to للنية أو الدليل الواضح، والمضارع المستمر للترتيبات." },
+      { title: "5. الأفعال الناقصة والاستنتاج", rule: "must للاستنتاج المؤكد في الإثبات، can't للاستنتاج المستحيل، might للاحتمال." },
+      { title: "6. المبني للمجهول والروابط", rule: "التركيز على المفعول (be + p.p) والربط الصحيح بين الجمل حسب المعنى والزمن." }
+    ];
+
+    const flashcardsData = [
+      { front: "sustainable", back: "مستدام — يمكن الاستمرار فيه دون استنزاف" },
+      { front: "cope with", back: "يتأقلم مع أو يواجه موقفاً أو ضغطاً" },
+      { front: "Antonym of: ancient", back: "modern (حديث)" },
+      { front: "since vs. for", back: "since + نقطة بداية محددة | for + مدة زمنية" }
+    ];
+
+    const quizData = [
+      {
+        q: "1. The government launched a new awareness ______ to save water.",
+        options: ["campaign", "calculate", "complain", "cancel"],
+        answer: 0
+      },
+      {
+        q: "2. She has lived in Cairo ______ five years.",
+        options: ["since", "for", "ago", "yet"],
+        answer: 1
+      },
+      {
+        q: "3. The word 'essential' is closest in meaning to ______.",
+        options: ["trivial", "vital", "rare", "doubtful"],
+        answer: 1
+      }
+    ];
+
+    const loginView = document.getElementById("loginView");
+    const dashboardView = document.getElementById("dashboardView");
+    const loginForm = document.getElementById("loginForm");
+    const phoneInput = document.getElementById("phoneInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const loginError = document.getElementById("loginError");
+    const demoFillBtn = document.getElementById("demoFillBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const studentWelcome = document.getElementById("studentWelcome");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const printBtn = document.getElementById("printBtn");
+
+    function syncThemeLabel() {
+      const dark = document.documentElement.classList.contains("dark");
+      themeToggleBtn.textContent = dark ? "☀️ نهاري" : "🌙 ليلي";
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      syncThemeLabel();
+    });
+
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    demoFillBtn.addEventListener("click", () => {
+      phoneInput.value = "01012345678";
+      passwordInput.value = "antar2026";
+      loginError.style.display = "none";
+    });
+
+    function showDashboard(phone) {
+      loginView.classList.add("hidden");
+      dashboardView.classList.remove("hidden");
+      studentWelcome.textContent = `أهلاً بك يا بطل (${phone}) — جاهز تلم المنهج خطوة بخطوة.`;
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const phone = phoneInput.value.trim();
+      const pass = passwordInput.value.trim();
+      if (phone.length < 8 || pass.length < 4) {
+        loginError.textContent = "من فضلك أدخل رقم هاتف صحيح (8 أرقام على الأقل) وكلمة سر (4 أحرف أو أكثر).";
+        loginError.style.display = "block";
+        return;
+      }
+      loginError.style.display = "none";
+      sessionStorage.setItem("abuAntarUser", phone);
+      showDashboard(phone);
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      sessionStorage.removeItem("abuAntarUser");
+      dashboardView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+    });
+
+    const savedUser = sessionStorage.getItem("abuAntarUser");
+    if (savedUser) {
+      showDashboard(savedUser);
+    }
+
+    // Subject filter
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const subject = btn.dataset.subject;
+        document.querySelectorAll("[data-subject-card]").forEach((card) => {
+          if (subject === "all" || card.dataset.subjectCard === subject) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+
+    // English tabs
+    const engTabContent = document.getElementById("engTabContent");
+    let cardIndex = 0;
+    let cardFlipped = false;
+
+    function renderEnglishTab(tab) {
+      if (tab === "vocab") {
+        engTabContent.innerHTML = `
+          <div class="cards-grid">
+            ${vocabData.map((v) => `
+              <div class="item-tile">
+                <span class="pill" style="background:var(--primary); margin-bottom:6px;">${v.unit}</span>
+                <strong>${v.word} — ${v.meaning}</strong>
+                <small>${v.example}</small>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (tab === "expressions") {
+        engTabContent.innerHTML = `
+          <div class="cards-grid">
+            ${expressionsData.map((ex) => `
+              <div class="item-tile">
+                <strong>${ex.expr} (${ex.meaning})</strong>
+                <small>${ex.note}</small>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (tab === "synonyms") {
+        engTabContent.innerHTML = `
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>الكلمة</th>
+                  <th>المرادف (Synonym)</th>
+                  <th>المضاد (Antonym)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${synonymsData.map((s) => `
+                  <tr>
+                    <td><strong>${s.word}</strong></td>
+                    <td>${s.syn}</td>
+                    <td>${s.ant}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === "grammar") {
+        engTabContent.innerHTML = `
+          <div class="cards-grid">
+            ${grammarData.map((g) => `
+              <div class="item-tile">
+                <strong>${g.title}</strong>
+                <small>${g.rule}</small>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (tab === "flashcards") {
+        const current = flashcardsData[cardIndex];
+        engTabContent.innerHTML = `
+          <div class="flashcard-box">
+            <div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:8px;">
+              بطاقة ${cardIndex + 1} من ${flashcardsData.length}
+            </div>
+            <div class="flashcard-face">${cardFlipped ? current.back : current.front}</div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+              <button type="button" id="flipCardBtn" class="btn btn-primary">اقلب البطاقة</button>
+              <button type="button" id="nextCardBtn" class="btn btn-secondary">البطاقة التالية</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("flipCardBtn").addEventListener("click", () => {
+          cardFlipped = !cardFlipped;
+          renderEnglishTab("flashcards");
+        });
+        document.getElementById("nextCardBtn").addEventListener("click", () => {
+          cardIndex = (cardIndex + 1) % flashcardsData.length;
+          cardFlipped = false;
+          renderEnglishTab("flashcards");
+        });
+      } else if (tab === "quiz") {
+        engTabContent.innerHTML = quizData.map((item, qIdx) => `
+          <div class="item-tile" style="margin-bottom:12px;">
+            <strong>${item.q}</strong>
+            <div style="margin-top:8px;">
+              ${item.options.map((opt, oIdx) => `
+                <button type="button" class="quiz-option" data-q="${qIdx}" data-o="${oIdx}">${opt}</button>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        engTabContent.querySelectorAll(".quiz-option").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qIdx = Number(btn.dataset.q);
+            const oIdx = Number(btn.dataset.o);
+            const rightIdx = quizData[qIdx].answer;
+            const parent = btn.parentElement;
+            parent.querySelectorAll(".quiz-option").forEach((b, idx) => {
+              b.disabled = true;
+              if (idx === rightIdx) b.classList.add("correct");
+              else if (idx === oIdx && oIdx !== rightIdx) b.classList.add("wrong");
+            });
+          });
+        });
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderEnglishTab(btn.dataset.engTab);
+      });
+    });
+
+    syncThemeLabel();
+    renderEnglishTab("vocab");
+  </script>
+</body>
+</html>
